@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | LUXEDRIVE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fa-solid fa-car-side"></i> LUXE<span>DRIVE</span> <small style="font-size: 0.8rem; color: var(--accent-color);">Admin</small></a>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html">Bosh sahifa</a>
+                <a href="cars.html">Avtomobillar</a>
+                <a href="admin.html" class="active">Admin Panel</a>
+                <div class="nav-auth" id="navAuth"></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section" style="margin-top: 5rem; min-height: 80vh;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tizim Boshqaruvi</h2>
+                <p>Barcha buyurtmalar va avtotransport vositalari ro'yxati</p>
+            </div>
+
+            <div class="booking-layout">
+                <!-- Avtomobil qo'shish formasi -->
+                <div class="booking-form-container">
+                    <h3>Yangi Avtomobil Qo'shish</h3>
+                    <form id="adminAddCarForm" style="margin-top: 1.5rem;">
+                        <div class="form-group">
+                            <label>Avtomobil nomi</label>
+                            <input type="text" id="adminCarName" required placeholder="Masalan: Audi R8 V10">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Marka</label>
+                                <input type="text" id="adminCarBrand" required placeholder="Audi">
+                            </div>
+                            <div class="form-group">
+                                <label>Kunlik narxi ($)</label>
+                                <input type="number" id="adminCarPrice" required placeholder="200">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Ishlab chiqarilgan yili</label>
+                                <input type="number" id="adminCarYear" required placeholder="2023">
+                            </div>
+                            <div class="form-group">
+                                <label>Yoqilg'i turi</label>
+                                <select id="adminCarFuel">
+                                    <option value="Petrol">Benzin</option>
+                                    <option value="Electric">Elektr</option>
+                                    <option value="Diesel">Dizel</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Asosiy rasm (Havola/URL)</label>
+                            <input type="text" id="adminCarImage" required placeholder="https://images.unsplash.com/...">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Katalogga qo'shish</button>
+                    </form>
+                </div>
+
+                <!-- Barcha buyurtmalar ro'yxati -->
+                <div class="booking-summary-card" style="width: 100%;">
+                    <h3>Mijozlar Buyurtmalari</h3>
+                    <div id="adminBookingsList" style="margin-top: 1.5rem;">
+                        <!-- Dinamik yuklanadi -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Admin sahifasining o'zi uchun kichik boshqaruv kodi
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUser = Storage.getCurrentUser();
+            
+            // Havfsizlik tekshiruvi: Agar tizimga kirgan foydalanuvchi admin bo'lmasa, uni bosh sahifaga qaytarish
+            if (!currentUser || currentUser.email !== 'admin@luxedrive.uz') {
+                alert("Ushbu sahifaga kirish ruxsati faqat administratorlar uchun amal qiladi.");
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const bookingsList = document.getElementById('adminBookingsList');
+            const addCarForm = document.getElementById('adminAddCarForm');
+
+            // Barcha buyurtmalarni ko'rsatish funksiyasi
+            function renderAllBookings() {
+                const bookings = Storage.getBookings();
+                bookingsList.innerHTML = '';
+
+                if (bookings.length === 0) {
+                    bookingsList.innerHTML = '<p style="color: var(--text-muted);">Hozircha tizimda buyurtmalar mavjud emas.</p>';
+                    return;
+                }
+
+                bookings.forEach(b => {
+                    const div = document.createElement('div');
+                    div.style.borderBottom = "1px solid var(--border-color)";
+                    div.style.padding = "1rem 0";
+                    div.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                            <strong>${b.carName}</strong>
+                            <span class="status-badge ${b.status === 'Confirmed' ? 'status-confirmed' : 'status-cancelled'}">
+                                ${b.status === 'Confirmed' ? 'Tasdiqlangan' : 'Bekor qilingan'}
+                            </span>
+                        </div>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Mijoz: ${b.userEmail}</p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Sana: ${b.pickupDate} dan ${b.returnDate} gacha</p>
+                        <p style="font-weight:600; color:var(--primary-color);">Jami: $${b.totalPrice}</p>
+                    `;
+                    bookingsList.appendChild(div);
+                });
+            }
+
+            // Yangi avtomobil qo'shish voqeasi
+            if (addCarForm) {
+                addCarForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('adminCarName').value;
+                    const brand = document.getElementById('adminCarBrand').value;
+                    const price = parseFloat(document.getElementById('adminCarPrice').value);
+                    const year = parseInt(document.getElementById('adminCarYear').value);
+                    const fuel = document.getElementById('adminCarFuel').value;
+                    const image = document.getElementById('adminCarImage').value;
+
+                    const newCar = {
+                        id: 'car-' + Date.now(),
+                        name,
+                        brand,
+                        price,
+                        year,
+                        fuel,
+                        transmission: "Automatic",
+                        seats: 4,
+                        image,
+                        images: [image],
+                        description: "Admin tomonidan qo'shilgan premium klassdagi avtomobil.",
+                        specs: { "Holati": "Yangi" },
+                        available: true,
+                        popular: false
+                    };
+
+                    const currentCars = Storage.getCars();
+                    currentCars.push(newCar);
+                    localStorage.setItem('cars', JSON.stringify(currentCars));
+
+                    alert("Yangi avtomobil katalogga muvaffaqiyatli qo'shildi!");
+                    addCarForm.reset();
+                });
+            }
+
+            renderAllBookings();
+        });
+    </script>
+</body>
+</html>

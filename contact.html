@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aloqa | LUXEDRIVE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fa-solid fa-car-side"></i> LUXE<span>DRIVE</span></a>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html">Bosh sahifa</a>
+                <a href="cars.html">Avtomobillar</a>
+                <a href="about.html">Biz haqimizda</a>
+                <a href="contact.html" class="active">Aloqa</a>
+                <a href="my-bookings.html" id="navMyBookings" style="display: none;">Mening bronlarim</a>
+                <div class="nav-auth" id="navAuth"></div>
+                <button id="themeToggle" class="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+            </div>
+            <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Biz bilan Bog'laning</h1>
+            <p>Savollaringiz bormi? Biz sizga yordam berishga tayyormiz</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-card">
+                    <h2>Xabar Yo'llash</h2>
+                    <form id="contactForm" style="margin-top: 1.5rem;">
+                        <div class="form-group">
+                            <label for="contactName">Ismingiz</label>
+                            <input type="text" id="contactName" required placeholder="Ismingizni kiriting">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Elektron pochta</label>
+                            <input type="email" id="contactEmail" required placeholder="Pochtangizni kiriting">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Xabaringiz</label>
+                            <textarea id="contactMessage" rows="5" required placeholder="Xabaringizni bu yerga yozing..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Yuborish</button>
+                    </form>
+                </div>
+
+                <!-- Contact Details / Map Placeholder -->
+                <div class="contact-details">
+                    <div class="detail-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h3>Telefon</h3>
+                            <p>+998 (90) 123-45-67</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <h3>E-mail</h3>
+                            <p>info@luxedrive.uz</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h3>Manzil</h3>
+                            <p>Toshkent sh., Amir Temur ko'chasi, 12-uy</p>
+                        </div>
+                    </div>
+                    <!-- Map Placeholder -->
+                    <div class="map-placeholder">
+                        <i class="fa-solid fa-map-location-dot" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>Xarita (Toshkent, Amir Temur ko'chasi, 12-uy)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo text-white"><i class="fa-solid fa-car-side"></i> LUXE<span>DRIVE</span></a>
+                <p style="margin-top: 1rem;">Premium toifadagi avtomobillarni ijaraga berish xizmati.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tezkor Havolalar</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Bosh sahifa</a></li>
+                    <li><a href="cars.html">Avtomobillar</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Aloqa</h4>
+                <p><i class="fa-solid fa-phone"></i> +998 (90) 123-45-67</p>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2025 LUXEDRIVE.</p>
+        </div>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

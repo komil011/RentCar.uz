@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentCar.uz</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-car-side"></i> LUXE<span>DRIVE</span>
+            </a>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="active">Bosh sahifa</a>
+                <a href="cars.html">Avtomobillar</a>
+                <a href="about.html">Biz haqimizda</a>
+                <a href="contact.html">Aloqa</a>
+                <a href="my-bookings.html" id="navMyBookings" style="display: none;">Mening bronlarim</a>
+                <div class="nav-auth" id="navAuth">
+                    <!-- Dinamik ravishda o'zgaradi -->
+                </div>
+                <button id="themeToggle" class="theme-toggle">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Premium Avtomobillar Ijarasi</h1>
+            <p>O'zingizga mos bo'lgan mukammal avtomobilni qulay va tez fursatda bron qiling. Premium xizmat ko'rsatish va xavfsiz safar kafolati.</p>
+            <a href="cars.html" class="btn btn-primary">Avtomobillarni ko'rish</a>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <form id="heroSearchForm" class="search-card">
+                <div class="search-group">
+                    <label><i class="fa-solid fa-location-dot"></i> Olish joyi</label>
+                    <select id="searchLocation" required>
+                        <option value="">Tanlang...</option>
+                        <option value="Toshkent">Toshkent</option>
+                        <option value="Samarqand">Samarqand</option>
+                        <option value="Buxoro">Buxoro</option>
+                    </select>
+                </div>
+                <div class="search-group">
+                    <label><i class="fa-solid fa-calendar-days"></i> Olish sanasi</label>
+                    <input type="date" id="searchPickupDate" required>
+                </div>
+                <div class="search-group">
+                    <label><i class="fa-solid fa-calendar-check"></i> Qaytarish sanasi</label>
+                    <input type="date" id="searchReturnDate" required>
+                </div>
+                <button type="submit" class="btn btn-accent search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i> Qidirish
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Popular Cars Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ommabop Avtomobillar</h2>
+                <p>Mijozlarimiz tomonidan eng ko'p ijaraga olinadigan premium avtomobillar</p>
+            </div>
+            <div class="car-grid" id="popularCarsGrid">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </div>
+            <div class="text-center" style="margin-top: 3rem;">
+                <a href="cars.html" class="btn btn-outline">Barcha avtomobillar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nega Bizni Tanlashadi?</h2>
+                <p>Biz mijozlarimizga eng yaxshi sharoitlarni taklif etamiz</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>To'liq Sug'urta</h3>
+                    <p>Barcha avtomobillarimiz to'liq sug'urtalangan va xavfsiz holatda yetkaziladi.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+                    <h3>Yashirin To'lovlar Yo'q</h3>
+                    <p>Narxlar shaffof va barcha xizmatlar oldindan aniq ko'rsatiladi.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+                    <h3>24/7 Qo'llab-quvvatlash</h3>
+                    <p>Har qanday vaziyatda biz bilan bog'laning, yordam berishga tayyormiz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Mijozlarimiz Fikrlari</h2>
+                <p>Bizning xizmatlarimiz haqida ularning fikrlari</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"Xizmat ko'rsatish juda yuqori darajada. Avtomobil toza va texnik soz holatda yetkazildi. Rahmat!"</p>
+                    <div class="client-info">
+                        <h4>Asrorbek Ismoilov</h4>
+                        <span>Toshkent</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"Oilaviy sayohat uchun Porsche ijaraga oldik. Hujjatlashtirish va topshirish jarayoni juda tez bo'ldi."</p>
+                    <div class="client-info">
+                        <h4>Madina Aliyeva</h4>
+                        <span>Samarqand</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo text-white">
+                    <i class="fa-solid fa-car-side"></i> LUXE<span>DRIVE</span>
+                </a>
+                <p style="margin-top: 1rem;">Premium toifadagi avtomobillarni ijaraga berish xizmati. Safaringizni biz bilan yanada qulayroq qiling.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tezkor Havolalar</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Bosh sahifa</a></li>
+                    <li><a href="cars.html">Avtomobillar</a></li>
+                    <li><a href="about.html">Biz haqimizda</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Aloqa</h4>
+                <ul class="footer-links">
+                    <li><i class="fa-solid fa-phone"></i> +998 (90) 123-45-67</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@luxedrive.uz</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Toshkent sh., Amir Temur ko'chasi, 12-uy</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>IT live</p>
+        </div>
+    </footer>
+
+    <button id="scrollToTop" class="scroll-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- Script Files -->
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

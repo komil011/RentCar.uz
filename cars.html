@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avtomobillar | LUXEDRIVE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-car-side"></i> LUXE<span>DRIVE</span>
+            </a>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html">Bosh sahifa</a>
+                <a href="cars.html" class="active">Avtomobillar</a>
+                <a href="about.html">Biz haqimizda</a>
+                <a href="contact.html">Aloqa</a>
+                <a href="my-bookings.html" id="navMyBookings" style="display: none;">Mening bronlarim</a>
+                <div class="nav-auth" id="navAuth"></div>
+                <button id="themeToggle" class="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+            </div>
+            <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Avtomobillarimiz</h1>
+            <p>Siz uchun eng mukammal premium modellar ro'yxati</p>
+        </div>
+    </section>
+
+    <!-- Cars Catalog -->
+    <section class="section">
+        <div class="container">
+            <div class="catalog-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <h3>Filtrlash</h3>
+                    <div class="filter-group">
+                        <label>Qidiruv</label>
+                        <input type="text" id="filterSearch" placeholder="Model nomi yoki marka...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Marka</label>
+                        <select id="filterBrand">
+                            <option value="">Barchasi</option>
+                            <option value="BMW">BMW</option>
+                            <option value="Mercedes-Benz">Mercedes-Benz</option>
+                            <option value="Audi">Audi</option>
+                            <option value="Porsche">Porsche</option>
+                            <option value="Tesla">Tesla</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Yoqilg'i turi</label>
+                        <select id="filterFuel">
+                            <option value="">Barchasi</option>
+                            <option value="Petrol">Benzin</option>
+                            <option value="Diesel">Dizel</option>
+                            <option value="Electric">Elektr</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Uzatma qutisi</label>
+                        <select id="filterTransmission">
+                            <option value="">Barchasi</option>
+                            <option value="Automatic">Avtomat</option>
+                            <option value="Manual">Mexanik</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Saralash (Narx)</label>
+                        <select id="filterSort">
+                            <option value="default">Odatiy</option>
+                            <option value="asc">Arzonroqdan qimmatroqqa</option>
+                            <option value="desc">Qimmatroqdan arzonroqqa</option>
+                        </select>
+                    </div>
+                    <button id="resetFilters" class="btn btn-outline btn-block">Filtrlarni tozalash</button>
+                </aside>
+
+                <!-- Cars List -->
+                <main class="catalog-main">
+                    <div class="car-grid" id="catalogCarsGrid">
+                        <!-- JavaScript orqali yuklanadi -->
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo text-white">
+                    <i class="fa-solid fa-car-side"></i> LUXE<span>DRIVE</span>
+                </a>
+                <p style="margin-top: 1rem;">Premium toifadagi avtomobillarni ijaraga berish xizmati. Safaringizni biz bilan yanada qulayroq qiling.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tezkor Havolalar</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Bosh sahifa</a></li>
+                    <li><a href="cars.html">Avtomobillar</a></li>
+                    <li><a href="about.html">Biz haqimizda</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Aloqa</h4>
+                <ul class="footer-links">
+                    <li><i class="fa-solid fa-phone"></i> +998 (90) 123-45-67</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@luxedrive.uz</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Toshkent sh., Amir Temur ko'chasi, 12-uy</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2025 LUXEDRIVE. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <button id="scrollToTop" class="scroll-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

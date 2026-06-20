@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bron Qilish | LUXEDRIVE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fa-solid fa-car-side"></i> LUXE<span>DRIVE</span></a>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html">Bosh sahifa</a>
+                <a href="cars.html">Avtomobillar</a>
+                <a href="about.html">Biz haqimizda</a>
+                <a href="contact.html">Aloqa</a>
+                <a href="my-bookings.html" id="navMyBookings" style="display: none;">Mening bronlarim</a>
+                <div class="nav-auth" id="navAuth"></div>
+                <button id="themeToggle" class="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+            </div>
+            <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section class="section" style="margin-top: 5rem;">
+        <div class="container">
+            <div class="booking-layout">
+                <!-- Booking Form -->
+                <div class="booking-form-container">
+                    <h2>Bronni Rasmiylashtirish</h2>
+                    <form id="bookingForm" class="booking-form">
+                        <div class="form-group">
+                            <label for="bookingName">F.I.Sh</label>
+                            <input type="text" id="bookingName" required placeholder="Masalan: Alisher Qodirov">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bookingPhone">Telefon raqam</label>
+                                <input type="tel" id="bookingPhone" required placeholder="+998 (90) 123-45-67">
+                            </div>
+                            <div class="form-group">
+                                <label for="bookingEmail">Elektron pochta</label>
+                                <input type="email" id="bookingEmail" required placeholder="example@mail.com">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bookingPickupDate">Olish sanasi</label>
+                                <input type="date" id="bookingPickupDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookingReturnDate">Qaytarish sanasi</label>
+                                <input type="date" id="bookingReturnDate" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingLocation">Olish manzili</label>
+                            <select id="bookingLocation" required>
+                                <option value="Toshkent">Toshkent</option>
+                                <option value="Samarqand">Samarqand</option>
+                                <option value="Buxoro">Buxoro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingPayment">To'lov usuli</label>
+                            <select id="bookingPayment" required>
+                                <option value="Karta (Payme / Click)">Karta (Payme / Click)</option>
+                                <option value="Naqd pul">Naqd pul (Avtomobilni olayotganda)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Bron qilishni tasdiqlash</button>
+                    </form>
+                </div>
+
+                <!-- Booking Summary -->
+                <div class="booking-summary-card" id="bookingSummaryCard">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo text-white"><i class="fa-solid fa-car-side"></i> LUXE<span>DRIVE</span></a>
+                <p style="margin-top: 1rem;">Premium toifadagi avtomobillarni ijaraga berish xizmati.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tezkor Havolalar</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Bosh sahifa</a></li>
+                    <li><a href="cars.html">Avtomobillar</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Aloqa</h4>
+                <p><i class="fa-solid fa-phone"></i> +998 (90) 123-45-67</p>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2025 LUXEDRIVE.</p>
+        </div>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
